@@ -1,0 +1,102 @@
+/* #student-info {
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+#student-info .form-container {
+  height: auto !important;
+  min-height: 70vh;
+  border: 2px solid #0066ff;
+  border-radius :12px;
+  background: var(--color-bg-white);
+}
+
+#student-info .form-container .container {
+  padding: 20px;
+  height: auto;
+}
+
+#student-info .btn {
+  min-width: auto;
+}
+
+@media (max-width: 768px) {
+  #student-info .form-container {
+    margin: 0 -10px;
+    width: calc(100% + 20px);
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+} */
+
+/* =========================================================== */
+
+#student-info {
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  min-height: 80vh; 
+}
+
+#student-info .form-container {
+  height: 85vh !important;
+  min-height: 700px;
+  border: 2px solid #0066ff;
+  border-radius: 12px;
+  background: var(--color-bg-white);
+  display: flex;
+}
+
+
+#student-info .form-container .sidebar {
+  height: 100%;
+  overflow-y: auto; 
+  flex-shrink: 0;
+  border-right: 1px solid var(--color-border);
+}
+
+#student-info .form-container .container {
+  height: 100%;
+  overflow-y: auto; 
+  flex: 1;
+  padding: 20px;
+}
+
+
+#student-info .form-container form#studentForm {
+  height: auto;
+  min-height: 100%;
+}
+
+#student-info .form-container .sidebar::-webkit-scrollbar,
+#student-info .form-container .container::-webkit-scrollbar {
+  width: 3px;
+}
+
+#student-info .form-container .sidebar::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+@media (max-width: 768px) {
+  #student-info .form-container {
+    flex-direction: column;
+    height: auto !important;
+    min-height: auto;
+  }
+  
+  #student-info .form-container .sidebar {
+    height: auto;
+    max-height: 200px;
+  }
+  
+  #student-info .form-container .container {
+    height: auto;
+  }
+}
+
+
+/* ============================================== */
+

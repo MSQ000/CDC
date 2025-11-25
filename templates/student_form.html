@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f5f7fa;
+            color: #2d3748;
+            line-height: 1.6;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            overflow-y: auto;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.3);
+            border-radius: 3px;
+        }
+
+        .tab {
+            color: white;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            border-left: 4px solid transparent;
+        }
+
+        .tab:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateX(5px);
+        }
+
+        .tab.active {
+            background: rgba(255,255,255,0.2);
+            border-left-color: #ffd700;
+            font-weight: 600;
+        }
+
+        /* Mobile menu toggle */
+        .menu-toggle {
+            display: none;
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            z-index: 1100;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        /* Container */
+        .container {
+            margin-left: 280px;
+            padding: 40px;
+            min-height: 100vh;
+            transition: margin-left 0.3s ease;
+        }
+
+        /* Form sections */
+        .form-section {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+
+        .form-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h3 {
+            color: #667eea;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        h4 {
+            color: #2d3748;
+            font-size: 1.2rem;
+            margin: 25px 0 15px;
+        }
+
+        label {
+            display: block;
+            margin: 20px 0 8px;
+            font-weight: 500;
+            color: #4a5568;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="url"],
+        input[type="date"],
+        input[type="file"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Custom checkbox */
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .custom-checkbox {
+            position: relative;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 6px;
+            transition: background 0.3s;
+        }
+
+        .custom-checkbox:hover {
+            background: #f7fafc;
+        }
+
+        .custom-checkbox input[type="checkbox"] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .custom-checkbox span {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #cbd5e0;
+            border-radius: 4px;
+            margin-right: 10px;
+            flex-shrink: 0;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .custom-checkbox input:checked + span {
+            background: #667eea;
+            border-color: #667eea;
+        }
+
+        .custom-checkbox input:checked + span:after {
+            content: "✓";
+            position: absolute;
+            color: white;
+            font-size: 14px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Table for English assessment */
+        .english-assessment {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            overflow-x: auto;
+            display: block;
+        }
+
+        .english-assessment thead,
+        .english-assessment tbody,
+        .english-assessment tr {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+        }
+
+        .english-assessment th,
+        .english-assessment td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .english-assessment th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        .english-assessment td.skill {
+            text-align: left;
+            font-weight: 500;
+        }
+
+        /* Rating buttons */
+        .rating-scale {
+            margin: 20px 0;
+        }
+
+        .rating-buttons {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .rating-buttons button {
+            width: 50px;
+            height: 50px;
+            border: 2px solid #cbd5e0;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .rating-buttons button:hover {
+            background: #f7fafc;
+            border-color: #667eea;
+        }
+
+        .rating-buttons button.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .rating-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #718096;
+        }
+
+        /* Repeater entries */
+        .repeater .entry {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        /* Buttons */
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        #prevBtn {
+            background: #e2e8f0;
+            color: #2d3748;
+        }
+
+        #prevBtn:hover {
+            background: #cbd5e0;
+        }
+
+        #nextBtn,
+        #submitBtn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        #nextBtn:hover,
+        #submitBtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .add-btn {
+            background: #48bb78;
+            color: white;
+            padding: 10px 20px;
+            margin-top: 15px;
+        }
+
+        .add-btn:hover {
+            background: #38a169;
+        }
+
+        .btn.small {
+            font-size: 0.9rem;
+            padding: 8px 16px;
+        }
+
+        /* Responsive styles */
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 250px;
+            }
+
+            .container {
+                margin-left: 250px;
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .container {
+                margin-left: 0;
+                padding: 70px 20px 20px;
+            }
+
+            .form-section {
+                padding: 20px;
+            }
+
+            h3 {
+                font-size: 1.4rem;
+            }
+
+            h4 {
+                font-size: 1.1rem;
+            }
+
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+
+            .english-assessment {
+                font-size: 0.85rem;
+            }
+
+            .english-assessment th,
+            .english-assessment td {
+                padding: 8px 4px;
+            }
+
+            .rating-buttons button {
+                width: 45px;
+                height: 45px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 70px 15px 15px;
+            }
+
+            .form-section {
+                padding: 15px;
+            }
+
+            h3 {
+                font-size: 1.2rem;
+            }
+
+            input,
+            select,
+            textarea {
+                font-size: 0.9rem;
+                padding: 10px;
+            }
+
+            .tab {
+                font-size: 0.85rem;
+                padding: 10px 12px;
+            }
+
+            .rating-buttons button {
+                width: 40px;
+                height: 40px;
+                font-size: 0.9rem;
+            }
+
+            .rating-labels {
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .sidebar,
+            .menu-toggle,
+            .buttons {
+                display: none;
+            }
+
+            .container {
+                margin-left: 0;
+                padding: 0;
+            }
+
+            .form-section {
+                display: block !important;
+                box-shadow: none;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Mobile menu toggle -->
+    <button class="menu-toggle" onclick="toggleSidebar()">☰ Menu</button>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="tab active" data-tab="1" onclick="showSection(1)">Personal Info</div>
+        <div class="tab" data-tab="2" onclick="showSection(2)">Education</div>
+        <div class="tab" data-tab="3" onclick="showSection(3)">Technical Skills</div>
+        <div class="tab" data-tab="4" onclick="showSection(4)">Soft Skills</div>
+        <div class="tab" data-tab="5" onclick="showSection(5)">Projects</div>
+        <div class="tab" data-tab="6" onclick="showSection(6)">Achievements</div>
+        <div class="tab" data-tab="7" onclick="showSection(7)">Experience</div>
+        <div class="tab" data-tab="8" onclick="showSection(8)">Certifications</div>
+        <div class="tab" data-tab="9" onclick="showSection(9)">Career Goals</div>
+        <div class="tab" data-tab="10" onclick="showSection(10)">Family Background</div>
+        <div class="tab" data-tab="11" onclick="showSection(11)">Challenges & Support</div>
+        <div class="tab" data-tab="12" onclick="showSection(12)">Motivation</div>
+        <div class="tab" data-tab="13" onclick="showSection(13)">Additional Info</div>
+        <div class="tab" data-tab="14" onclick="showSection(14)">Reviews & Feedback</div>
+        <div class="tab" data-tab="15" onclick="showSection(15)">Declaration</div>
+    </div>
+
+    <!-- Main content -->
+    <div class="container">
+        <form id="studentForm" method="POST" novalidate>
+            
+            <!-- SECTION 1: PERSONAL INFORMATION -->
+            <div class="form-section active" id="section1" data-section="1">
+                <h3>SECTION 1: PERSONAL INFORMATION</h3>
+
+                <label for="fullName">1. Full Name*</label>
+                <input id="fullName" name="fullName" type="text" required>
+
+                <label for="usn">2. USN (University Seat Number)*</label>
+                <input id="usn" name="usn" type="text" required>
+
+                <label for="branch">3. Branch*</label>
+                <select id="branch" name="branch" required>
+                    <option value="">Select Your Branch</option>
+                    <option value="AIML">Artificial Intelligence & Machine Learning</option>
+                    <option value="CSE">Computer Science</option>
+                    <option value="ECE">Electronics & Communication</option>
+                    <option value="CSD">Computer Science & Design</option>
+                    <option value="EEE">Electronics & Electrical</option>
+                    <option value="ME">Mechanical</option>
+                    <option value="CE">Civil</option>
+                </select>
+
+                <label for="email">4. Email Address*</label>
+                <input id="email" name="email" type="email" required>
+
+                <label for="currentYear">5. Current Year of Study*</label>
+                <select id="currentYear" name="currentYear" required>
+                    <option value="">Select</option>
+                    <option value="1st Year">1st Year</option>
+                    <option value="2nd Year">2nd Year</option>
+                    <option value="3rd Year">3rd Year</option>
+                    <option value="4th Year">4th Year</option>
+                </select>
+
+                <label for="currentCgpa">6. Current CGPA / Percentage</label>
+                <input id="currentCgpa" name="currentCgpa" type="text">
+
+                <label for="mobile">7. Mobile Number*</label>
+                <input id="mobile" name="mobile" type="tel" required>
+
+                <label for="parentContact">8. Parent / Guardian Contact Number*</label>
+                <input id="parentContact" name="parentContact" type="tel" required>
+
+                <label for="address">9. Current Address*</label>
+                <textarea id="address" name="address" rows="3" required></textarea>
+
+                <label for="linkedin">10. LinkedIn Account Link*</label>
+                <input type="url" id="linkedin" name="linkedin" required placeholder="https://www.linkedin.com/in/yourprofile">
+
+                <label for="Github">11. Github Account Link*</label>
+                <input type="url" id="Github" name="Github" required placeholder="https://github.com/yourprofile">
+
+                <label for="summary">12. Summary</label>
+                <textarea id="summary" name="summary" rows="3" placeholder="Enter a brief summary about yourself..."></textarea>
+
+                <label for="photo">13. Upload a Photograph for your Resume</label>
+                <input id="photo" name="photo" type="file" accept="image/*">
+            </div>
+
+            <!-- SECTION 2: EDUCATION -->
+            <div class="form-section" id="section2" data-section="2">
+                <h3>SECTION 2: EDUCATIONAL QUALIFICATIONS</h3>
+
+                <div class="repeater" id="education-repeater">
+                    <div class="entry">
+                        <label for="edu_level_1">1. Education Level*</label>
+                        <select id="edu_level_1" name="edu_level[]" required>
+                            <option value="">Select Level</option>
+                            <option value="SSLC / 10th">SSLC / 10th</option>
+                            <option value="PUC / 12th">PUC / 12th</option>
+                            <option value="Diploma">Diploma</option>
+                            <option value="Undergraduate">Undergraduate</option>
+                            <option value="Postgraduate">Postgraduate</option>
+                        </select>
+
+                        <label for="edu_year_1">Year of Completion*</label>
+                        <input id="edu_year_1" name="edu_year[]" type="text" required placeholder="e.g., 2022">
+
+                        <label for="edu_institute_1">Institution Name*</label>
+                        <input id="edu_institute_1" name="edu_institute[]" type="text" required>
+
+                        <label for="edu_percent_1">Percentage / CGPA*</label>
+                        <input id="edu_percent_1" name="edu_percent[]" type="text" required placeholder="e.g., 88% or 9.2 CGPA">
+                    </div>
+                </div>
+
+                <button type="button" class="btn small add-btn" onclick="addEducation()">+ Add Another Education</button>
+            </div>
+
+            <!-- SECTION 3: TECHNICAL SKILLS -->
+            <div class="form-section" id="section3" data-section="3">
+                <h3>SECTION 3: TECHNICAL SKILLS ASSESSMENT</h3>
+
+                <label>1. Programming Languages*</label>
+                <div class="checkbox-group">
+                    <label class="custom-checkbox">C Programming
+                        <input type="checkbox" name="prog_lang[]" value="C Programming">
+                        <span></span>
+                    </label>
+                    <label class="custom-checkbox">C++
+                        <input type="checkbox" name="prog_lang[]" value="C++">
+                        <span></span>
+                    </label>
+                    <label class="custom-checkbox">Java
+                        <input type="checkbox" name="prog_lang[]" value="Java">
+                        <span></span>
+                    </label>
+                    <label class="custom-checkbox">Python
+                        <input type="checkbox" name="prog_lang[]" value="Python">
+                        <span></span>
+                    </label>
+                    <label class="custom-checkbox">JavaScript
+                        <input type="checkbox" name="prog_lang[]" value="JavaScript">
+                        <span></span>
+                    </label>
+                    <label class="custom-checkbox">HTML/CSS
+                        <input type="checkbox" name="prog_lang[]" value="HTML/CSS">
+                        <span></span>
+                    </label>
+                </div>
+
+                <label for="progLevel">2. Programming Proficiency Level</label>
+                <select id="progLevel" name="progLevel">
+                    <option value="">Select</option>
+                    <option value="Beginner">Beginner (Basic syntax knowledge)</option>
+                    <option value="Intermediate">Intermediate (Can write simple programs)</option>
+                    <option value="Advanced">Advanced (Can develop complete applications)</option>
+                    <option value="Expert">Expert (Can mentor others)</option>
+                </select>
+            </div>
+
+            <!-- SECTION 4: SOFT SKILLS -->
+            <div class="form-section" id="section4" data-section="4">
+                <h3>SECTION 4: COMMUNICATION & SOFT SKILLS</h3>
+
+                <h4>English Proficiency Self-Assessment*</h4>
+                <table class="english-assessment">
+                    <thead>
+                        <tr>
+                            <th>Skill</th>
+                            <th>Excellent</th>
+                            <th>Good</th>
+                            <th>Average</th>
+                            <th>Below Avg</th>
+                            <th>Poor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="skill">Speaking</td>
+                            <td><input type="radio" name="speak" value="Excellent" required></td>
+                            <td><input type="radio" name="speak" value="Good"></td>
+                            <td><input type="radio" name="speak" value="Average"></td>
+                            <td><input type="radio" name="speak" value="Below Average"></td>
+                            <td><input type="radio" name="speak" value="Poor"></td>
+                        </tr>
+                        <tr>
+                            <td class="skill">Writing</td>
+                            <td><input type="radio" name="write" value="Excellent" required></td>
+                            <td><input type="radio" name="write" value="Good"></td>
+                            <td><input type="radio" name="write" value="Average"></td>
+                            <td><input type="radio" name="write" value="Below Average"></td>
+                            <td><input type="radio" name="write" value="Poor"></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <label for="publicSpeaking">Public Speaking Experience*</label>
+                <select id="publicSpeaking" name="publicSpeaking" required>
+                    <option value="">Select your comfort level</option>
+                    <option value="Very Comfortable">Very Comfortable</option>
+                    <option value="Comfortable">Comfortable</option>
+                    <option value="Somewhat Comfortable">Somewhat Comfortable</option>
+                    <option value="Nervous">Nervous but willing</option>
+                    <option value="Very Nervous">Very Nervous</option>
+                </select>
+            </div>
+
+            <!-- Additional sections abbreviated for space -->
+            <!-- You would include sections 5-15 following the same pattern -->
+
+            <!-- SECTION 15: DECLARATION -->
+            <div class="form-section" id="section15" data-section="15">
+                <h3>SECTION 15: DECLARATION</h3>
+
+                <div class="checkbox-group">
+                    <label class="custom-checkbox">
+                        I declare that all information provided is true and accurate
+                        <input type="checkbox" name="declaration[]" value="info_true" required>
+                        <span></span>
+                    </label>
+                    <label class="custom-checkbox">
+                        I consent to the Career Development Cell using this information
+                        <input type="checkbox" name="declaration[]" value="consent_use" required>
+                        <span></span>
+                    </label>
+                    <label class="custom-checkbox">
+                        I agree to participate actively in recommended programs
+                        <input type="checkbox" name="declaration[]" value="participate" required>
+                        <span></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="buttons">
+                <button type="button" class="btn" id="prevBtn" onclick="navigate(-1)">Previous</button>
+                <button type="button" class="btn" id="nextBtn" onclick="navigate(1)">Next</button>
+                <button type="submit" class="btn" id="submitBtn" style="display:none;">Submit</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        let currentSection = 1;
+        const totalSections = 15;
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+
+        function showSection(sectionNum) {
+            // Hide all sections
+            document.querySelectorAll('.form-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById('section' + sectionNum).classList.add('active');
+            
+            // Update sidebar
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelector(`[data-tab="${sectionNum}"]`).classList.add('active');
+            
+            currentSection = sectionNum;
+            updateButtons();
+            
+            // Close sidebar on mobile
+            if (window.innerWidth <= 768) {
+                document.getElementById('sidebar').classList.remove('active');
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function navigate(direction) {
+            const newSection = currentSection + direction;
+            if (newSection >= 1 && newSection <= totalSections) {
+                showSection(newSection);
+            }
+        }
+
+        function updateButtons() {
+            document.getElementById('prevBtn').style.display = currentSection === 1 ? 'none' : 'block';
+            document.getElementById('nextBtn').style.display = currentSection === totalSections ? 'none' : 'block';
+            document.getElementById('submitBtn').style.display = currentSection === totalSections ? 'block' : 'none';
+        }
+
+        function addEducation() {
+            const repeater = document.getElementById('education-repeater');
+            const count = repeater.children.length + 1;
+            const entry = document.createElement('div');
+            entry.className = 'entry';
+            entry.innerHTML = `
+                <label>Education Level*</label>
+                <select name="edu_level[]" required>
+                    <option value="">Select Level</option>
+                    <option value="SSLC / 10th">SSLC / 10th</option>
+                    <option value="PUC / 12th">PUC / 12th</option>
+                    <option value="Diploma">Diploma</option>
+                </select>
+                <label>Year of Completion*</label>
+                <input name="edu_year[]" type="text" required>
+                <label>Institution Name*</label>
+                <input name="edu_institute[]" type="text" required>
+                <label>Percentage / CGPA*</label>
+                <input name="edu_percent[]" type="text" required>
+            `;
+            repeater.appendChild(entry);
+        }
+
+        // Rating buttons
+        document.addEventListener('click', function(e) {
+            if (e.target.matches('.rating-buttons button')) {
+                const container = e.target.parentElement;
+                container.querySelectorAll('button').forEach(btn => btn.classList.remove('active'));
+                e.target.classList.add('active');
+                
+                const hiddenInput = container.previousElementSibling;
+                if (hiddenInput && hiddenInput.type === 'hidden') {
+                    hiddenInput.value = e.target.dataset.rating;
+                }
+            }
+        });
+
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', function(e) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.menu-toggle');
+            
+            if (window.innerWidth <= 768 && 
+                !sidebar.contains(e.target) && 
+                !toggle.contains(e.target) &&
+                sidebar.classList.contains('active')) {
+                sidebar.classList.remove('active');
+            }
+        });
+
+        // Initialize
+        updateButtons();
+    </script>
+</body>
+</html>

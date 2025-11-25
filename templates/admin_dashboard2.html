@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f7fa;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .navbar {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .hamburger {
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0.5rem;
+      display: none;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    .logout-btn {
+      background: rgba(255,255,255,0.2);
+      border: 2px solid white;
+      color: white;
+      padding: 0.5rem 1.5rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    .logout-btn:hover {
+      background: white;
+      color: #667eea;
+    }
+
+    .menu {
+      background: white;
+      width: 250px;
+      position: fixed;
+      left: 0;
+      top: 70px;
+      bottom: 50px;
+      box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease;
+      z-index: 100;
+    }
+
+    .menu ul {
+      list-style: none;
+      padding: 1rem 0;
+    }
+
+    .menu li {
+      padding: 1rem 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      border-left: 4px solid transparent;
+    }
+
+    .menu li:hover {
+      background: #f0f4ff;
+      border-left-color: #667eea;
+      color: #667eea;
+    }
+
+    .content {
+      flex: 1;
+      margin-left: 250px;
+      padding: 2rem;
+      transition: margin-left 0.3s ease;
+    }
+
+    .section {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .section.hidden {
+      display: none;
+    }
+
+    .section h2 {
+      color: #2d3748;
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+    }
+
+    .filter-controls {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-controls select {
+      padding: 0.75rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 1rem;
+      min-width: 200px;
+      cursor: pointer;
+    }
+
+    .search-container {
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .search-container input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    .table-container {
+      overflow-x: auto;
+      margin-top: 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 800px;
+    }
+
+    thead {
+      background: #f7fafc;
+    }
+
+    th {
+      padding: 1rem;
+      text-align: left;
+      font-weight: 600;
+      color: #4a5568;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    td {
+      padding: 1rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    tr:hover {
+      background: #f7fafc;
+    }
+
+    button {
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    .view-btn {
+      background: #4299e1;
+      color: white;
+    }
+
+    .view-btn:hover {
+      background: #3182ce;
+    }
+
+    .resume-btn {
+      background: #48bb78;
+      color: white;
+    }
+
+    .resume-btn:hover {
+      background: #38a169;
+    }
+
+    .download-btn {
+      background: #ed8936;
+      color: white;
+    }
+
+    .download-btn:hover {
+      background: #dd6b20;
+    }
+
+    .delete-btn {
+      background: #f56565;
+      color: white;
+    }
+
+    .delete-btn:hover {
+      background: #e53e3e;
+    }
+
+    .footer {
+      background: #2d3748;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: auto;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .hamburger {
+        display: block;
+      }
+
+      .logo {
+        font-size: 1rem;
+      }
+
+      .navbar {
+        padding: 1rem;
+      }
+
+      .menu {
+        transform: translateX(-100%);
+      }
+
+      .menu.active {
+        transform: translateX(0);
+      }
+
+      .content {
+        margin-left: 0;
+        padding: 1rem;
+      }
+
+      .filter-controls {
+        flex-direction: column;
+      }
+
+      .filter-controls select,
+      .search-container {
+        width: 100%;
+        min-width: 100%;
+      }
+
+      .section {
+        padding: 1rem;
+      }
+
+      .section h2 {
+        font-size: 1.5rem;
+      }
+
+      table {
+        font-size: 0.875rem;
+      }
+
+      th, td {
+        padding: 0.75rem 0.5rem;
+      }
+
+      button {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.875rem;
+      }
+
+      .logout-btn {
+        padding: 0.4rem 1rem;
+        font-size: 0.875rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo {
+        font-size: 0.875rem;
+      }
+
+      table {
+        font-size: 0.75rem;
+      }
+
+      th, td {
+        padding: 0.5rem 0.25rem;
+      }
+
+      button {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+    <h1 class="logo">Career Development Cell</h1>
+    <div class="logout-container">
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+  </nav>
+
+  <div id="menu" class="menu">
+    <ul>
+      <li onclick="showSection('student-list')">Student List</li>
+      <li onclick="showSection('analysis')">Analysis</li>
+      <li onclick="showSection('clubs')">Clubs</li>
+    </ul>
+  </div>
+
+  <div class="content">
+    <section id="analysis" class="section hidden">
+      <h2>Analysis</h2>
+      <p>Some analytics will go here.</p>
+    </section>
+
+    <section id="student-list" class="section">
+      <h2>Student's List</h2>
+      
+      <div class="filter-controls">
+        <select id="branch-filter" onchange="filterStudents()">
+          <option value="all">All Branches</option>
+          <option value="CSE">Computer Science</option>
+          <option value="ECE">Electronics</option>
+          <option value="ME">Mechanical</option>
+          <option value="AIML">AI & ML</option>
+          <option value="CSD">CSD</option>
+          <option value="EEE">EEE</option>
+          <option value="CE">Civil</option>
+        </select>
+        <div class="search-container">
+          <input type="text" id="search-input" placeholder="Search By Name, USN, Branch..." oninput="filterStudents()">
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table id="student-table">
+          <thead>
+            <tr>
+              <th>USN</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Profile %</th>
+              <th>View</th>
+              <th>Resume</th>
+              <th>Download</th>
+              <th>Delete</th>
+            </tr>
+          </thead>
+          <tbody id="student-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="clubs" class="section hidden">
+      <h2>Clubs</h2>
+      <p>Clubs and activities info here.</p>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2025 - Team 4loops & AGMRCET CDC.</p>
+  </footer>
+
+  <script>
+    // Sample data for preview
+    const students = [
+      { usn: "1AG21CS001", name: "Rahul Kumar", email: "rahul@example.com", branch: "CSE", profile_completion: 85 },
+      { usn: "1AG21EC002", name: "Priya Sharma", email: "priya@example.com", branch: "ECE", profile_completion: 92 },
+      { usn: "1AG21ME003", name: "Amit Patel", email: "amit@example.com", branch: "ME", profile_completion: 78 },
+      { usn: "1AG21AI004", name: "Sneha Singh", email: "sneha@example.com", branch: "AIML", profile_completion: 95 },
+      { usn: "1AG21CS005", name: "Vikram Reddy", email: "vikram@example.com", branch: "CSD", profile_completion: 88 }
+    ];
+
+    function toggleMenu() {
+      document.getElementById("menu").classList.toggle("active");
+    }
+
+    function logout() {
+      if (confirm("Are you sure you want to logout?")) {
+        alert("Logout functionality would redirect to /logout");
+      }
+    }
+
+    function showSection(sectionId) {
+      document.querySelectorAll(".section").forEach(sec => sec.classList.add("hidden"));
+      document.getElementById(sectionId).classList.remove("hidden");
+      // Close menu on mobile after selection
+      if (window.innerWidth <= 768) {
+        document.getElementById("menu").classList.remove("active");
+      }
+    }
+
+    function viewProfile(usn) {
+      alert(`Viewing profile for ${usn}`);
+    }
+
+    function viewResume(usn) {
+      alert(`Opening resume for ${usn}`);
+    }
+
+    function downloadResume(usn) {
+      alert(`Downloading resume for ${usn}`);
+    }
+
+    function deleteStudent(usn) {
+      if (confirm(`Are you sure you want to delete student ${usn}?`)) {
+        const row = document.querySelector(`button[onclick="deleteStudent('${usn}')"]`).closest("tr");
+        row.remove();
+        alert(`Student ${usn} deleted successfully.`);
+      }
+    }
+
+    function renderTable(data) {
+      const tbody = document.getElementById("student-table-body");
+      tbody.innerHTML = "";
+      data.forEach(s => {
+        tbody.innerHTML += `
+          <tr>
+            <td>${s.usn}</td>
+            <td>${s.name}</td>
+            <td>${s.email}</td>
+            <td>${s.profile_completion}%</td>
+            <td><button class="view-btn" onclick="viewProfile('${s.usn}')">View</button></td>
+            <td><button class="resume-btn" onclick="viewResume('${s.usn}')">View</button></td>
+            <td><button class="download-btn" onclick="downloadResume('${s.usn}')">Download</button></td>
+            <td><button class="delete-btn" onclick="deleteStudent('${s.usn}')">Delete</button></td>
+          </tr>
+        `;
+      });
+    }
+
+    function filterStudents() {
+      const branch = document.getElementById("branch-filter").value;
+      const search = document.getElementById("search-input").value.toLowerCase();
+
+      const filtered = students.filter(s => {
+        const branchMatch = branch === "all" || s.branch === branch;
+        const searchMatch = 
+          s.usn.toLowerCase().includes(search) ||
+          s.name.toLowerCase().includes(search) ||
+          s.email.toLowerCase().includes(search);
+        return branchMatch && searchMatch;
+      });
+
+      renderTable(filtered);
+    }
+
+    // Initial render
+    renderTable(students);
+
+    // Close menu when clicking outside on mobile
+    document.addEventListener('click', function(event) {
+      const menu = document.getElementById('menu');
+      const hamburger = document.querySelector('.hamburger');
+      
+      if (window.innerWidth <= 768 && 
+          !menu.contains(event.target) && 
+          !hamburger.contains(event.target) &&
+          menu.classList.contains('active')) {
+        menu.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>

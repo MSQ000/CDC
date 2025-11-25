@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume - John Doe</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: #f5f5f5;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    .resume-container {
+      max-width: 850px;
+      margin: 0 auto;
+      background: white;
+      padding: 40px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      border-radius: 8px;
+    }
+
+    .resume-header {
+      text-align: center;
+      border-bottom: 3px solid #2c3e50;
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+    }
+
+    .resume-header h1 {
+      font-size: 2.5rem;
+      color: #2c3e50;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .contact-info {
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 8px;
+    }
+
+    .links {
+      font-size: 0.95rem;
+    }
+
+    .links a {
+      color: #3498db;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .links a:hover {
+      color: #2980b9;
+      text-decoration: underline;
+    }
+
+    .section {
+      margin-bottom: 30px;
+    }
+
+    .section h2 {
+      font-size: 1.4rem;
+      color: #2c3e50;
+      border-bottom: 2px solid #3498db;
+      padding-bottom: 8px;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .entry {
+      margin-bottom: 20px;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 5px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .entry-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #2c3e50;
+    }
+
+    .entry-date {
+      font-size: 0.95rem;
+      color: #7f8c8d;
+      font-style: italic;
+    }
+
+    .entry-subtitle {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 8px;
+      font-style: italic;
+    }
+
+    .entry-desc {
+      font-size: 0.95rem;
+      color: #555;
+      line-height: 1.7;
+    }
+
+    .entry-desc ul {
+      margin-left: 20px;
+      margin-top: 8px;
+    }
+
+    .entry-desc li {
+      margin-bottom: 5px;
+    }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .column {
+      margin-bottom: 0;
+    }
+
+    .skills-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill {
+      background: #ecf0f1;
+      padding: 6px 12px;
+      border-radius: 5px;
+      font-size: 0.9rem;
+      color: #2c3e50;
+      border: 1px solid #bdc3c7;
+    }
+
+    .limit-items > .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .action-buttons {
+      max-width: 850px;
+      margin: 20px auto;
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      padding: 12px 30px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .print-btn {
+      background: #3498db;
+      color: white;
+    }
+
+    .print-btn:hover {
+      background: #2980b9;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+    }
+
+    .download-btn {
+      background: #27ae60;
+      color: white;
+    }
+
+    .download-btn:hover {
+      background: #229954;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .resume-container {
+        box-shadow: none;
+        padding: 0;
+        max-width: 100%;
+      }
+
+      .action-buttons {
+        display: none;
+      }
+
+      .section {
+        page-break-inside: avoid;
+      }
+
+      .entry {
+        page-break-inside: avoid;
+      }
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 768px) {
+      body {
+        padding: 10px;
+      }
+
+      .resume-container {
+        padding: 25px 20px;
+      }
+
+      .resume-header h1 {
+        font-size: 2rem;
+      }
+
+      .contact-info,
+      .links {
+        font-size: 0.85rem;
+      }
+
+      .section h2 {
+        font-size: 1.2rem;
+      }
+
+      .entry-title {
+        font-size: 1rem;
+      }
+
+      .entry-date {
+        font-size: 0.85rem;
+      }
+
+      .entry-subtitle,
+      .entry-desc {
+        font-size: 0.9rem;
+      }
+
+      .two-column {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+        padding: 0 10px;
+      }
+
+      .action-btn {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .resume-container {
+        padding: 20px 15px;
+      }
+
+      .resume-header h1 {
+        font-size: 1.75rem;
+      }
+
+      .contact-info,
+      .links {
+        font-size: 0.8rem;
+      }
+
+      .section h2 {
+        font-size: 1.1rem;
+      }
+
+      .entry-title {
+        font-size: 0.95rem;
+      }
+
+      .entry-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+      }
+
+      .entry-date {
+        font-size: 0.8rem;
+      }
+
+      .entry-desc ul {
+        margin-left: 15px;
+      }
+
+      .skill {
+        font-size: 0.85rem;
+        padding: 5px 10px;
+      }
+    }
+
+    /* Landscape orientation for mobile */
+    @media (max-width: 768px) and (orientation: landscape) {
+      .resume-container {
+        padding: 20px;
+      }
+
+      .section {
+        margin-bottom: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="resume-container">
+    
+    <div class="resume-header">
+      <h1>John Doe</h1>
+      <div class="contact-info">
+        New Delhi, India | +91 9876543210 | john.doe@example.com
+      </div>
+      <div class="links">
+        <a href="https://linkedin.com/in/johndoe">LinkedIn</a> | 
+        <a href="https://github.com/johndoe">GitHub</a>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Summary</h2>
+      <p class="entry-desc">Passionate Computer Science student with strong foundation in software development and problem-solving. Experienced in full-stack web development with hands-on project experience. Seeking opportunities to contribute to innovative software solutions.</p>
+    </div>
+
+    <div class="section">
+      <h2>Education</h2>
+      <div class="limit-items">
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">AGMR College of Engineering & Technology</div>
+            <div class="entry-date">2021 - 2025</div>
+          </div>
+          <div class="entry-subtitle">Bachelor of Engineering in Computer Science - GPA/Score 8.5</div>
+        </div>
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">Delhi Public School</div>
+            <div class="entry-date">2019 - 2021</div>
+          </div>
+          <div class="entry-subtitle">Higher Secondary Education - GPA/Score 92%</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Experience</h2>
+      <div class="limit-items">
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">Tech Solutions Pvt Ltd</div>
+            <div class="entry-date">Jun 2024 - Aug 2024</div>
+          </div>
+          <div class="entry-subtitle">Software Development Intern</div>
+          <div class="entry-desc">
+            <ul>
+              <li>Developed and maintained web applications using React and Node.js.</li>
+              <li>Collaborated with cross-functional teams to deliver high-quality software solutions.</li>
+              <li>Implemented RESTful APIs and integrated third-party services.</li>
+              <li>Participated in code reviews and followed agile development practices.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Projects</h2>
+      <div class="limit-items">
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">E-Commerce Platform</div>
+            <div class="entry-date">React, Node.js, MongoDB</div>
+          </div>
+          <div class="entry-desc">
+            <ul>
+              <li>Built a full-stack e-commerce application with user authentication and payment integration.</li>
+              <li>Implemented shopping cart functionality and order management system.</li>
+              <li>Designed responsive UI using Material-UI and CSS frameworks.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">Task Management System</div>
+            <div class="entry-date">Python, Flask, SQLite</div>
+          </div>
+          <div class="entry-desc">
+            <ul>
+              <li>Created a web-based task management application with CRUD operations.</li>
+              <li>Implemented user authentication and role-based access control.</li>
+              <li>Deployed application on Heroku with PostgreSQL database.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-column">
+      <div class="section column">
+        <h2>Technical Skills</h2>
+        <ul class="skills-list">
+          <li class="skill">Python</li>
+          <li class="skill">JavaScript</li>
+          <li class="skill">React</li>
+          <li class="skill">Node.js</li>
+          <li class="skill">Flask</li>
+          <li class="skill">MongoDB</li>
+          <li class="skill">SQL</li>
+          <li class="skill">Git</li>
+          <li class="skill">HTML/CSS</li>
+          <li class="skill">REST APIs</li>
+        </ul>
+      </div>
+
+      <div class="section column">
+        <h2>Achievements</h2>
+        <div class="limit-items">
+          <div class="entry">
+            <div class="entry-title">Hackathon Winner</div>
+            <div class="entry-desc">First place in College Tech Fest 2024 for innovative project solution.</div>
+          </div>
+          <div class="entry">
+            <div class="entry-title">Coding Competition</div>
+            <div class="entry-desc">Ranked in top 10% in national level coding competition.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Certifications</h2>
+      <div class="limit-items">
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">Full Stack Web Development</div>
+            <div class="entry-date">Jan 2024</div>
+          </div>
+          <div class="entry-subtitle">Coursera</div>
+        </div>
+        <div class="entry">
+          <div class="entry-header">
+            <div class="entry-title">Python for Data Science</div>
+            <div class="entry-date">Sep 2023</div>
+          </div>
+          <div class="entry-subtitle">edX</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="action-buttons">
+    <button class="action-btn print-btn" onclick="window.print()">Print Resume</button>
+    <button class="action-btn download-btn" onclick="alert('Download functionality would trigger PDF download')">Download PDF</button>
+  </div>
+</body>
+</html>

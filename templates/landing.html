@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data2Career - Build Job-Ready Resumes</title>
+  <link rel="stylesheet" href="../static/css/land.css">
+  <link rel="icon" type="image/png" href="../static/images/image.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <h1 class="logo">Data<span><i>2</i></span>Career<br></h1>
+      <P></P>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#resume">Resume</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <div class="nav-buttons">
+        <button class="btn-outline" onclick="showLoginPopup()">Login</button>
+        <button class="btn-primary" onclick="showSignupPopup()">Register</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Signup Popup -->
+  <div class="popup" id="signupPopup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="closeSignupPopup()">&times;</span>
+      <div class="auth-form">
+        <h2>Sign Up</h2>
+        <form action="/signup" method="POST">
+          <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+          <div class="form-group">
+            <label for="signupName" class="form-label">Full Name</label>
+            <input type="text" class="form-control" id="signupName" name="name" required>
+          </div>
+          <div class="form-group">
+            <label for="signupUSN" class="form-label">USN</label>
+            <input type="text" class="form-control" id="signupUSN" name="usn" required>
+          </div>
+          <div class="form-group">
+            <label for="signupMobile" class="form-label">Mobile Number</label>
+            <input type="tel" class="form-control" id="signupMobile" name="mobile" required>
+          </div>
+          <div class="form-group">
+            <label for="signupEmail" class="form-label">Email</label>
+            <input type="email" class="form-control" id="signupEmail" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="signupGender" class="form-label">Gender</label>
+            <select class="form-control" id="signupGender" name="gender" required>
+              <option value="" disabled selected>Select Gender</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="signupPassword" class="form-label">Password</label>
+            <input type="password" class="form-control" id="signupPassword" name="password" required>
+          </div>
+          <button type="submit" class="auth-btn">Sign Up</button>
+        </form>
+        <p class="mt-3 text-center">Already have an account? 
+          <a href="#" onclick="closeSignupPopup();showLoginPopup()">Login</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Popup -->
+  <div class="popup" id="loginPopup">
+    <div class="popup-content">
+      <span class="close-btn" onclick="closeLoginPopup()">&times;</span>
+      <div class="auth-form">
+        <h2>Login</h2>
+        <form action="/login" method="POST">
+          <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+          <div class="form-group">
+            <label for="loginUSN" class="form-label">USN</label>
+            <input type="text" class="form-control" id="loginUSN" name="usn" required>
+          </div>
+          <div class="form-group">
+            <label for="loginPassword" class="form-label">Password</label>
+            <input type="password" class="form-control" id="loginPassword" name="password" required>
+          </div>
+          <button type="submit" class="auth-btn">Login</button>
+        </form>
+        <p class="mt-3 text-center">Don't have an account? 
+          <a href="#" onclick="closeLoginPopup(); showSignupPopup();">Sign Up</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <h2>Create a Job-Ready Resume in Minutes</h2>
+        <p>Automated resume building and student data management for seamless career growth.</p>
+        <a href="#" class="btn-primary large" onclick="showSignupPopup()">Build My Resume</a>
+      </div>
+      <div class="hero-image">
+        <img src="https://i.postimg.cc/DZPgRBQ1/land.png" alt="Resume Builder Preview">
+      </div>
+    </div>
+  </section>
+
+  <!-- Steps Section -->
+  <section class="steps">
+    <div class="container">
+      <h3>Why to choose us?</h3>
+      <h2></h2>
+      <div class="steps-grid">
+        <div class="step">
+          <h4>Automated Resume Builder</h4>
+          <p>Create polished, job-ready resumes in minutes with smart, customizable templates.</p>
+        </div>
+        <div class="step">
+          <h4>Career Tools</h4>
+          <p>Get personalized career tips, growth plans, and job-matching guidance.</p>
+        </div>
+        <div class="step">
+          <h4>Data Management</h4>
+          <p>Securely store and organize student profiles with built-in analytics and insights.</p>
+        </div>
+        <div class="step">
+          <h4>Student-Centric Platform</h4>
+          <p>Designed specifically for students and fresh graduates, bridges the gap between education and employment with practical career-building tools.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <div class="container feature-grid">
+      <div class="feature-text">
+        <h2>Preview & Easy Editing</h2>
+        <p>Edit your resume and see the changes instantly with perfect formatting and professional layout.</p>
+      </div>
+      <div class="feature-image">
+        <img src="https://i.postimg.cc/BZh5D8MN/view.png" alt="Live Resume Editor">
+      </div>
+    </div>
+  </section>
+
+  <!-- Resume Preview Section -->
+<section class="resume-preview-section" id="resume">
+    <div class="container">
+        <h2 class="section-title">Preview Professional Resume</h2>
+        <div class="resume-carousel">
+            <div class="arrow arrow-left">←</div>
+            <div class="resume-cards">
+                <div class="resume-card active">
+                    <!-- Add loading attribute -->
+                    <img src="https://www.resumeviking.com/wp-content/uploads/2022/02/Resume-Template-Modern-Amazon-Associate-scaled.jpg" 
+                         alt="Resume 1" 
+                         loading="lazy"
+                         data-src="https://www.resumeviking.com/wp-content/uploads/2022/02/Resume-Template-Modern-Amazon-Associate-scaled.jpg">
+                </div>
+                <div class="resume-card">
+                    <img src="https://s3.resume.io/cdn-cgi/image/width=544,format=auto/uploads/examples/resume/resume_pages/250/persistent-resource/quality-assurance-resume-examples.jpg" 
+                         alt="Resume 3" 
+                         loading="lazy"
+                         data-src="https://s3.resume.io/cdn-cgi/image/width=544,format=auto/uploads/examples/resume/resume_pages/250/persistent-resource/quality-assurance-resume-examples.jpg">
+                </div>
+                <div class="resume-card">
+                    <img src="https://cdn.enhancv.com/images/648/i/aHR0cHM6Ly9jZG4uZW5oYW5jdi5jb20vcHJlZGVmaW5lZC1leGFtcGxlcy9KSjBlMDVnUzFabHViUThjbmMzSGZNTWlmcnpCeG95dVRRbzM2czY4L2ltYWdlLnBuZw~~.png" 
+                         alt="Resume 2" 
+                         loading="lazy"
+                         data-src="https://cdn.enhancv.com/images/648/i/aHR0cHM6Ly9jZG4uZW5oYW5jdi5jb20vcHJlZGVmaW5lZC1leGFtcGxlcy9KSjBlMDVnUzFabHViUThjbmMzSGZNTWlmcnpCeG95dVRRbzM2czY4L2ltYWdlLnBuZw~~.png">
+                </div>
+            </div>
+            <div class="arrow arrow-right">→</div>
+        </div>
+    </div>
+</section>
+
+  <!-- FAQ Section -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3 class="faq-question" onclick="toggleFAQ(this)">How does Data2Career help me create a resume?<span class="faq-toggle">+</span></h3>
+          <p class="faq-answer">Data2Career provides an automated resume builder that guides you through entering your education, skills, projects, and achievements. It generates a polished, job-ready resume in a professional format, saving you time and ensuring consistency.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-question" onclick="toggleFAQ(this)">Is my personal information secure on Data2Career?<span class="faq-toggle">+</span></h3>
+          <p class="faq-answer">Yes, we prioritize your privacy. All data is securely stored in our MongoDB database with encryption, and we follow strict security protocols to protect your personal information.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-question" onclick="toggleFAQ(this)">Can I customize my resume template?<span class="faq-toggle">+</span></h3>
+          <p class="faq-answer">No! To ensure consistency and equality for all applicants, our system uses a fixed resume template. This standard format was designed to level the playing field and ensures that all resumes sent to potential employers from our institution have a professional and uniform appearance. By focusing on your achievements and experience rather than a custom design, this process allows employers to more easily evaluate candidates based on qualifications alone. </p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-question" onclick="toggleFAQ(this)">Who is Data2Career designed for?<span class="faq-toggle">+</span></h3>
+          <p class="faq-answer">Our platform is tailored for students and fresh graduates, helping them bridge the gap between education and employment with tools like resume building, career tips, and data management.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-question" onclick="toggleFAQ(this)">Does Data2Career provide career guidance?<span class="faq-toggle">+</span></h3>
+          <p class="faq-answer">Yes, we offer personalized career tips and job-matching guidance based on your profile, helping you align your skills and goals with industry opportunities.</p>
+        </div>
+        <div class="faq-item">
+          <h3 class="faq-question" onclick="toggleFAQ(this)">What happens after I sign up?<span class="faq-toggle">+</span></h3>
+          <p class="faq-answer">After signing up, you can immediately start building your resume by entering your details. You’ll also gain access to career tools, data analytics, and the ability to save and edit your profile anytime.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2025 Team 4loops & AGMRCET CDC.</p>
+      <p> All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../static/js/land.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,409 @@
+
+/* Main wrapper for the form - uses flexbox layout */
+.form-container {
+  display: flex;
+  width: 100%;
+  height: 85vh; /* Fixed height */
+  min-height: 700px; 
+  background: var(--color-bg-light);
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--color-border);
+}
+
+/* Fixed Sidebar - stays in place and scrollable */
+.form-container .sidebar {
+  width: 280px;
+  background: var(--color-bg-white);
+  padding: 25px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  flex-shrink: 0;
+  border-right: 1px solid var(--color-border);
+  position: static;
+  height: 100%;
+}
+
+.form-container .sidebar h1 {
+  font-size: 18px;
+  margin-bottom: 15px;
+  color: var(--color-primary);
+  font-weight: 600;
+  text-align: center;
+  flex-shrink: 0; /* Don't shrink the title */
+}
+
+/* Sidebar tabs/navigation items */
+.form-container .sidebar .tab {
+  padding: 13px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: var(--color-bg-gray);
+  color: var(--color-text-medium);
+  font-size: 15px;
+  text-align: left;
+  border: 1px solid transparent;
+  flex-shrink: 0;
+}
+
+.form-container .sidebar .tab:hover {
+  background: rgba(0, 102, 255, 0.1);
+  border-color: rgba(0, 102, 255, 0.3);
+}
+
+.form-container .sidebar .tab.active {
+  background: linear-gradient(90deg, var(--color-primary), var(--color-primary-dark));
+  color: #fff;
+  font-weight: 600;
+  border-color: transparent;
+}
+
+/* Main content area - scrollable with same height as sidebar */
+.form-container .container {
+  flex: 1;
+  padding:25px 30px;
+  background: var(--color-bg-light);
+  overflow-y: auto; /* Make content scrollable */
+  height: 100%; /* Full height of container */
+}
+
+/* Form styling */
+.form-container form#studentForm {
+  background: var(--color-bg-white);
+  padding: 15px 15px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 100%;
+}
+
+
+/* Form sections */
+.form-container .form-section {
+  display: none;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.form-container .form-section.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(10px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+/* Section headings */
+.form-container .form-section h3 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+/* Labels */
+.form-container label {
+  display: block;
+  margin-top: 14px;
+  margin-bottom: 6px;
+  font-weight: 500;
+  color: #475569;
+  font-size: 15px;
+}
+
+/* Input fields */
+.form-container input,
+.form-container select,
+.form-container textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.form-container input:focus,
+.form-container select:focus,
+.form-container textarea:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
+}
+
+/* Textarea specific */
+.form-container textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+/* Buttons */
+.form-container .buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 25px;
+  gap: 15px;
+}
+
+.form-container .btn {
+  padding: 12px 32px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-primary-dark));
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 102, 255, 0.3);
+}
+
+.form-container .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 102, 255, 0.4);
+  background: linear-gradient(90deg, var(--color-primary-dark), var(--color-primary-darker));
+}
+
+.form-container .btn:active {
+  transform: translateY(0);
+}
+
+/* Repeater entries */
+.form-container .repeater .entry {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 15px 20px;
+  margin-bottom: 20px;
+}
+
+.form-container .repeater .entry:not(:first-child) {
+  margin-top: 20px;
+}
+
+/* Checkbox groups */
+.form-container .checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.form-container .custom-checkbox {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding-left: 28px;
+  cursor: pointer;
+  user-select: none;
+  color: #475569;
+  font-size: 14px;
+  margin-right: 15px;
+  margin-bottom: 8px;
+}
+
+.form-container .custom-checkbox input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.form-container .custom-checkbox span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 20px;
+  width: 20px;
+  background-color: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 4px;
+  transition: all 0.25s;
+}
+
+.form-container .custom-checkbox:hover span {
+  border-color: #38bdf8;
+}
+
+.form-container .custom-checkbox input:checked ~ span {
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+  border-color: #38bdf8;
+}
+
+.form-container .custom-checkbox span:after {
+  content: "";
+  position: absolute;
+  display: none;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.form-container .custom-checkbox input:checked ~ span:after {
+  display: block;
+}
+
+/* Table styling for English assessment */
+.form-container .english-assessment {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.form-container .english-assessment th {
+  background: linear-gradient(90deg, #1e3a8a, #2563eb);
+  padding: 12px;
+  font-weight: 600;
+  color: #fff;
+  text-align: center;
+}
+
+.form-container .english-assessment td {
+  background: #ffffff;
+  padding: 10px;
+  border-bottom: 1px solid #e2e8f0;
+  text-align: center;
+}
+
+.form-container .english-assessment tr:hover td {
+  background: #f8fafc;
+}
+
+.form-container .english-assessment td.skill {
+  font-weight: 500;
+  text-align: left;
+  color: #475569;
+}
+
+/* Rating buttons */
+.form-container .rating-scale {
+  background: #f8fafc;
+  padding: 25px;
+  border-radius: 12px;
+  margin: 20px 0;
+  border: 1px solid #e2e8f0;
+}
+
+.form-container .rating-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+
+.form-container .rating-buttons button {
+  flex: 1;
+  min-width: 50px;
+  padding: 10px 15px;
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 8px;
+  color: #475569;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.form-container .rating-buttons button:hover,
+.form-container .rating-buttons button.active {
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+  color: #fff;
+  border-color: #38bdf8;
+  transform: scale(1.05);
+}
+
+/* Scrollbar styling for both sidebar and content */
+.form-container .sidebar::-webkit-scrollbar,
+.form-container .container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.form-tabs {
+  display: none !important;
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .form-container .sidebar {
+    width: 240px;
+  }
+  
+  .form-container .container {
+    padding: 30px 25px;
+  }
+}
+
+@media (max-width: 768px) {
+  .form-container {
+    flex-direction: column;
+    height: auto;
+    min-height: 75vh;
+  }
+  
+  .form-container .sidebar {
+    width: 100%;
+    max-height: 200px;
+    overflow-y: auto;
+    border-right: none;
+    border-bottom: 1px solid #334155;
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 15px;
+    gap: 10px;
+  }
+  
+  .form-container .sidebar .tab {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 10px 16px;
+  }
+  
+  .form-container .container {
+    height: auto;
+    min-height: 50vh;
+    padding: 20px;
+  }
+  
+  .form-container form#studentForm {
+    padding: 25px;
+  }
+}
+
+.form-container .english-assessment input[type="radio"]:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+/* For the motivation rating radio buttons */
+.form-container .radio-group input[type="radio"]:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+

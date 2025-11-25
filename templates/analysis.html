@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Job Role Analysis</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      font-family: 'Poppins', sans-serif;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    .container-wrapper {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .page-title {
+      text-align: center;
+      color: #ffffff;
+      margin-bottom: 30px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 2rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .table-container {
+      background: #fff;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+      margin-bottom: 30px;
+      animation: fadeIn 0.6s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .table-container h3 {
+      color: #1a237e;
+      font-weight: 600;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+    }
+
+    .table-responsive {
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .table {
+      margin-bottom: 0;
+    }
+
+    .table th {
+      background-color: #1a237e;
+      color: white;
+      text-align: center;
+      font-weight: 500;
+      padding: 15px 10px;
+      border: none;
+      white-space: nowrap;
+    }
+
+    .table td {
+      vertical-align: middle;
+      padding: 15px 10px;
+      border-color: #e0e0e0;
+    }
+
+    .table tbody tr {
+      transition: all 0.3s ease;
+    }
+
+    .table tbody tr:hover {
+      background-color: #f5f7ff !important;
+      transform: scale(1.01);
+    }
+
+    .role-title {
+      color: #1a237e;
+      font-weight: 500;
+    }
+
+    .highlight {
+      background-color: #e8f0fe !important;
+    }
+
+    .no-gap {
+      color: #28a745;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .no-gap::before {
+      content: "✓";
+      font-size: 1.2rem;
+    }
+
+    .skill-tag {
+      display: inline-block;
+      background: #e3f2fd;
+      color: #1976d2;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin: 3px;
+      font-size: 0.9rem;
+    }
+
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 35px;
+      height: 35px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-radius: 50%;
+      font-weight: 600;
+    }
+
+    .similarity-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .progress {
+      flex: 1;
+      height: 25px;
+      background-color: #e9ecef;
+    }
+
+    .progress-bar {
+      background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    /* Mobile Responsive Styles */
+    @media (max-width: 768px) {
+      body {
+        padding: 15px;
+      }
+
+      .page-title {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+      }
+
+      .table-container {
+        padding: 15px;
+        margin-bottom: 20px;
+      }
+
+      .table-container h3 {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+      }
+
+      .table th,
+      .table td {
+        padding: 10px 8px;
+        font-size: 0.875rem;
+      }
+
+      .rank-badge {
+        width: 30px;
+        height: 30px;
+        font-size: 0.875rem;
+      }
+
+      /* Stack table cells on very small screens */
+      .table-responsive {
+        font-size: 0.85rem;
+      }
+
+      .skill-tag {
+        font-size: 0.8rem;
+        padding: 3px 10px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .page-title {
+        font-size: 1.2rem;
+        letter-spacing: 0.5px;
+      }
+
+      .table-container {
+        padding: 12px;
+      }
+
+      .table-container h3 {
+        font-size: 1.1rem;
+      }
+
+      .table th,
+      .table td {
+        padding: 8px 5px;
+        font-size: 0.8rem;
+      }
+
+      /* Make horizontal scroll smoother */
+      .table-responsive {
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .progress {
+        height: 20px;
+      }
+
+      .progress-bar {
+        font-size: 0.75rem;
+      }
+    }
+
+    /* Landscape mobile optimization */
+    @media (max-width: 768px) and (orientation: landscape) {
+      body {
+        padding: 10px;
+      }
+
+      .page-title {
+        margin-bottom: 15px;
+      }
+
+      .table-container {
+        margin-bottom: 15px;
+      }
+    }
+
+    /* Print styles */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .table-container {
+        box-shadow: none;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container-wrapper">
+    <h1 class="page-title">AI-Powered Job Role Recommendation & Skill Gap Analysis</h1>
+
+    <!-- Job Role Suggestions -->
+    <div class="table-container">
+      <h3 class="text-center">Top 10 Job Role Suggestions</h3>
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped text-center">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Job Title</th>
+              <th>Experience Level</th>
+              <th>Similarity</th>
+            </tr>
+          </thead>
+          <tbody id="roles-tbody">
+            <!-- Sample data for preview -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Skill Gap Table -->
+    <div class="table-container">
+      <h3 class="text-center">Skill Gap Analysis for Interested Roles</h3>
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+          <thead>
+            <tr>
+              <th>Interested Job Role</th>
+              <th>Missing Skills</th>
+            </tr>
+          </thead>
+          <tbody id="skills-tbody">
+            <!-- Sample data for preview -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Sample data for preview (replace with your Flask template variables)
+    const sampleRoles = [
+      { job_title: "Full Stack Developer", exp_level: "Mid-Level", similarity: 0.95 },
+      { job_title: "Frontend Developer", exp_level: "Junior", similarity: 0.92 },
+      { job_title: "Backend Developer", exp_level: "Mid-Level", similarity: 0.89 },
+      { job_title: "Software Engineer", exp_level: "Senior", similarity: 0.87 },
+      { job_title: "Web Developer", exp_level: "Junior", similarity: 0.85 },
+      { job_title: "DevOps Engineer", exp_level: "Mid-Level", similarity: 0.82 },
+      { job_title: "Cloud Engineer", exp_level: "Mid-Level", similarity: 0.80 },
+      { job_title: "Data Engineer", exp_level: "Junior", similarity: 0.78 },
+      { job_title: "Machine Learning Engineer", exp_level: "Senior", similarity: 0.75 },
+      { job_title: "Mobile Developer", exp_level: "Mid-Level", similarity: 0.73 }
+    ];
+
+    const sampleSkillGaps = [
+      { interested_role: "Full Stack Developer", missing_skills: ["No major gaps"] },
+      { interested_role: "DevOps Engineer", missing_skills: ["Kubernetes", "Docker", "CI/CD"] },
+      { interested_role: "Machine Learning Engineer", missing_skills: ["TensorFlow", "PyTorch", "Deep Learning"] },
+      { interested_role: "Cloud Engineer", missing_skills: ["AWS", "Azure", "Terraform"] }
+    ];
+
+    // Render roles table
+    const rolesTbody = document.getElementById('roles-tbody');
+    sampleRoles.forEach((role, index) => {
+      const similarity = (role.similarity * 100).toFixed(2);
+      rolesTbody.innerHTML += `
+        <tr class="highlight">
+          <td><span class="rank-badge">${index + 1}</span></td>
+          <td class="role-title">${role.job_title}</td>
+          <td>${role.exp_level}</td>
+          <td>
+            <div class="similarity-bar">
+              <div class="progress">
+                <div class="progress-bar" role="progressbar" style="width: ${similarity}%" 
+                     aria-valuenow="${similarity}" aria-valuemin="0" aria-valuemax="100">
+                  ${similarity}%
+                </div>
+              </div>
+            </div>
+          </td>
+        </tr>
+      `;
+    });
+
+    // Render skill gaps table
+    const skillsTbody = document.getElementById('skills-tbody');
+    sampleSkillGaps.forEach(gap => {
+      const skillsHTML = gap.missing_skills[0] === "No major gaps" 
+        ? '<span class="no-gap">No Major Gaps</span>'
+        : gap.missing_skills.map(skill => `<span class="skill-tag">${skill}</span>`).join('');
+      
+      skillsTbody.innerHTML += `
+        <tr>
+          <td class="role-title">${gap.interested_role}</td>
+          <td>${skillsHTML}</td>
+        </tr>
+      `;
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
